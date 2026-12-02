@@ -1,0 +1,18 @@
+[project]
+name = "gameplay-classifier"
+version = "0.1.0"
+description = "Reconnaître le jeu vidéo à partir d'une capture d'écran (projet Creative Technology — IA)"
+requires-python = ">=3.13"
+dependencies = [
+    "torch>=2.6",
+    "torchvision>=0.21",
+    "numpy>=2.1",
+    "matplotlib>=3.9",
+    "scikit-learn>=1.6",
+    "tensorboard>=2.18",
+    "pyarrow>=18",
+    "pillow>=11",
+    "jupyterlab>=4.3",
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+]

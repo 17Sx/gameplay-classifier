@@ -139,6 +139,18 @@ Base : le CNN de la séance 1, adapté à des images bien plus grandes (144×256
 
 ---
 
+## Complément — Étude d'ablation (dropout, BatchNorm, normalisation interne, couche en plus)
+
+> **Fait :** [notebooks/04_ablation.ipynb](notebooks/04_ablation.ipynb). 7 variantes du CNN de zéro, un seul élément changé à la fois, 15 epochs chacune, même graine. Résultats sur le test :
+> - CNN nu 73,5 % → **+ BatchNorm 88,1 % (+14,6 points)** : l'élément le plus utile, il accélère et stabilise l'apprentissage ;
+> - dropout final : pas d'effet mesurable en 15 epochs ; **dropout spatial dans les blocs : −8,7 points** (sous-apprentissage) ;
+> - **5ᵉ bloc convolutif : 90,8 % (+3,2 points)**, pour 4 fois plus de paramètres ;
+> - **LayerNorm à la place de la BatchNorm : 76,0 % (−11,6 points)**, instable : la normalisation des transformers, pas des CNN.
+
+**À savoir expliquer :** ce que fait une BatchNorm (normaliser les activations par canal avec les statistiques du batch, puis γ et β appris), la différence avec une LayerNorm (normalisation image par image), et pourquoi le dropout est désactivé en évaluation.
+
+---
+
 ## Étape 6 — Évaluation
 
 Pour chaque modèle (MLP, CNN de zéro, ResNet), sur le **test** (découpage contigu) :
